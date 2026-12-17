@@ -42,3 +42,15 @@ Currently in development.
 We acknowledge the collective effort, collaboration, and contributions of all Group 2 members in planning, developing, testing, documenting, and presenting this project.
 
 This capstone project represents our practical application of backend development concepts and our commitment to learning through teamwork.
+
+## Name of active team for group two project
+1. Taiwo
+2. Esther
+3. Lirael
+4. Favour
+5. Abdullah 
+6. Lorieta
+7. Carlos
+8. Mujtaba
+
+<!-- The above name are the people contributing to this project. -->
