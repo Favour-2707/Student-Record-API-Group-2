@@ -1,4 +1,5 @@
-    console.log("Group 2 Project");
+require('dotenv').config();
+console.log("Group 2 Project");
 // Taiwo setup the project and .gitignore, README.md
 
 //Please write your code below this line and also include your name in the comments section of the code
@@ -10,7 +11,7 @@ const express = require('express');
 const app = express();
 app.use(express.json());
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;;
 
 app.get('/', (req, res) => {
     res.send('Welcome to group  API!');
@@ -46,7 +47,38 @@ app.get('/students/:id', (req, res) => {
 // Lirael: POST route tested in Postman, ran successfully
 // POST route to add a new student
 app.post('/students', (req, res) => {
-  const { name, age, course } = req.body;
+  const { name, age, course } = req.body || {};
+  
+          //Name: Validate required student details
+          //Favour: Validation and POST route tested in Postman, ran successfully
+          //Validating required student details
+  const missingFields = [];
+
+  if (typeof name !== 'string' || name.trim() === '') {
+    missingFields.push('name');
+  }
+
+  if (age === undefined || age === null || age === '') {
+    missingFields.push('age');
+  }
+
+  if (typeof course !== 'string' || course.trim() === '') {
+    missingFields.push('course');
+  }
+
+  if (missingFields.length > 0) {
+    return res.status(400).json({
+      message: 'Missing or empty required fields',
+      missingFields: missingFields
+    });
+  }
+
+  if (!Number.isInteger(age) || age <= 0) {
+    return res.status(400).json({
+      message: 'Age must be a positive whole number'
+    });
+  } 
+
 
   const newStudent = {
     id: students.length ? students[students.length - 1].id + 1 : 1,
