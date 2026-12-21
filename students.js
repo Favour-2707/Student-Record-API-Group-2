@@ -49,7 +49,7 @@ app.get('/students/:id', (req, res) => {
 app.post('/students', (req, res) => {
   const { name, age, course } = req.body || {};
   
-          //Name: Validate required student details
+          //Name: Favour
           //Favour: Validation and POST route tested in Postman, ran successfully
           //Validating required student details
   const missingFields = [];
@@ -128,6 +128,31 @@ app.put('/students/:id', (req, res) => {
   res.status(200).json(student);
 });
 
+
+// NAME: ANGWI LORIETA
+// TASK: DELETE STUDENT ROUTE
+
+app.delete('/students/:id', (req, res) => {
+
+    const id = parseInt(req.params.id);
+
+    const studentIndex = students.findIndex(
+        student => student.id === id
+    );
+
+    if (studentIndex === -1) {
+        return res.status(404).json({
+            message: "Student not found"
+        });
+    }
+
+    students.splice(studentIndex, 1);
+
+    res.status(200).json({
+        message: "Student deleted successfully"
+    });
+
+});
 
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
