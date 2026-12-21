@@ -91,6 +91,44 @@ app.post('/students', (req, res) => {
   res.status(201).json(newStudent);
 });
 
+
+// Name: Abdullah Yekeen Abdulraheem
+// PUT route to update an existing student
+app.put('/students/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  const { name, age, course } = req.body || {};
+
+  // Find the student using the ID
+  const student = students.find(s => s.id === id);
+
+  // Check if student exists
+  if (!student) {
+    return res.status(404).json({
+      error: 'Student not found'
+    });
+  }
+
+  // Validate required fields
+  if (
+    typeof name !== 'string' || name.trim() === '' ||
+    !Number.isInteger(age) || age <= 0 ||
+    typeof course !== 'string' || course.trim() === ''
+  ) {
+    return res.status(400).json({
+      error: 'Name, valid age, and course are required'
+    });
+  }
+
+  // Update student details
+  student.name = name.trim();
+  student.age = age;
+  student.course = course.trim();
+
+  // Return updated student
+  res.status(200).json(student);
+});
+
+
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
