@@ -49,7 +49,7 @@ app.get('/students/:id', (req, res) => {
 app.post('/students', (req, res) => {
   const { name, age, course } = req.body || {};
   
-          //Name: Validate required student details
+          //Name: Favour
           //Favour: Validation and POST route tested in Postman, ran successfully
           //Validating required student details
   const missingFields = [];
@@ -129,10 +129,6 @@ app.put('/students/:id', (req, res) => {
 });
 
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
-
 // NAME: ANGWI LORIETA
 // TASK: DELETE STUDENT ROUTE
 
@@ -156,4 +152,8 @@ app.delete('/students/:id', (req, res) => {
         message: "Student deleted successfully"
     });
 
+});
+
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
 });
