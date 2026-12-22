@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodeman": "^1.1.2"
+  },
+  "name": "student-record-api-group-2",
+  "version": "1.0.0",
+  "description": "A Student Record API developed using Node.js and Express.js",
+  "main": "students.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node students.js",
+    "dev": "nodemon students.js"
+  }
+}
