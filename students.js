@@ -14,7 +14,7 @@ app.use(express.json());
 const PORT = process.env.PORT || 3000;;
 
 app.get('/', (req, res) => {
-    res.send('Welcome to Group 4 API!');
+    res.send('Welcome to Group 2 API!');
 });
 
 // Esther: GET routes tested in Postman, ran successfully
