@@ -14,7 +14,7 @@ app.use(express.json());
 const PORT = process.env.PORT || 3000;;
 
 app.get('/', (req, res) => {
-    res.send('Welcome to group  API!');
+    res.send('Welcome to Group 2 API!');
 });
 
 // Esther: GET routes tested in Postman, ran successfully
@@ -153,6 +153,11 @@ app.delete('/students/:id', (req, res) => {
     });
 
 });
+
+// Mujtaba - All routes tested successfully in Postman
+// Link to Postman: https://omogirima05-7506524.postman.co/workspace/7667b506-593a-42d1-8cb7-69554e5b9fd4/documentation/60965702-f5384a32-0077-4de2-9776-f696a76f92c5
+// GET, POST, PUT, DELETE
+// Changed 'Welcome to group API' to 'Welcome to Group 4 API'
 
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
