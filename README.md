@@ -1,4 +1,4 @@
-<img width="205" height="53" alt="image" src="https://github.com/user-attachments/assets/e1dbb4fb-1800-4b4f-a38a-029abafc4e4a" /><img width="205" height="53" alt="image" src="https://github.com/user-attachments/assets/f0315e84-ffcd-44fb-9102-4dbc18e67238" /># Student Record API – Group 2
+# Student Record API – Group 2
 
 A RESTful API for managing student records, developed as part of the BeTechified Africa Backend Development Capstone Project.
 
